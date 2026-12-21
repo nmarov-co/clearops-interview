@@ -1,0 +1,52 @@
+@import (reference) '../../styles/all.less';
+
+.tree {
+	padding: @spacing-m;
+	margin: @spacing-m 0 0;
+	list-style: none;
+	background: @color-surface;
+	border: 1px solid @color-border;
+	border-radius: @radius;
+}
+
+.list {
+	padding-left: @spacing-l;
+	margin: @spacing-xs 0 0;
+	list-style: none;
+	border-left: 2px solid @color-border;
+}
+
+.node {
+	margin: @spacing-xs 0;
+}
+
+.sku {
+	font-weight: 600;
+}
+
+.link {
+	margin-left: @spacing-s;
+	color: @color-text-muted;
+}
+
+.muted {
+	margin-top: @spacing-s;
+	color: @color-text-muted;
+}
+
+.empty {
+	padding: @spacing-l;
+	color: @color-text-muted;
+	text-align: center;
+	background: @color-surface;
+	border: 1px dashed @color-border;
+	border-radius: @radius;
+}
+
+.error {
+	padding: @spacing-m;
+	color: @color-error;
+	background: @color-error-background;
+	border: 1px solid @color-error;
+	border-radius: @radius;
+}

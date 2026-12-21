@@ -1,0 +1,16 @@
+{
+	"name": "parts-planner-e2e",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Playwright end-to-end tests for Parts Planner",
+	"license": "UNLICENSED",
+	"scripts": {
+		"test": "playwright test",
+		"report": "playwright show-report"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.65.1",
+		"@types/node": "24.19.2",
+		"typescript": "6.0.3"
+	}
+}

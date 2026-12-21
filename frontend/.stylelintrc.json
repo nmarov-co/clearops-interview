@@ -1,0 +1,8 @@
+{
+	"extends": ["stylelint-config-standard-less"],
+	"rules": {
+		"selector-class-pattern": "^[a-z][a-zA-Z0-9]*$",
+		"less/no-duplicate-variables": null,
+		"color-hex-length": "short"
+	}
+}

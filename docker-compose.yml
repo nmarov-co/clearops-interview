@@ -1,0 +1,58 @@
+# Local stack: PostgreSQL, backend and frontend. Values come from .env when present,
+# otherwise from the LOCAL-ONLY defaults below (same as .env.example). All ports bind to 127.0.0.1.
+name: parts-planner
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-partsplanner}
+      POSTGRES_USER: ${POSTGRES_USER:-partsplanner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-change-me}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    image: parts-planner-backend:local
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:-partsplanner}
+      DB_USER: ${POSTGRES_USER:-partsplanner}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-local-only-change-me}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+
+  frontend:
+    build: ./frontend
+    image: parts-planner-frontend:local
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ > /dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

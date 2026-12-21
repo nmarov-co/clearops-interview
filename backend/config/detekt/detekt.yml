@@ -1,0 +1,8 @@
+# Project overrides on top of the detekt default configuration (buildUponDefaultConfig = true).
+style:
+  MaxLineLength:
+    maxLineLength: 140
+
+ktlint:
+  MaximumLineLength:
+    maxLineLength: 140

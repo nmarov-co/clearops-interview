@@ -1,0 +1,23 @@
+@import (reference) '../../../styles/all.less';
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	background: @color-surface;
+
+	th,
+	td {
+		padding: @spacing-s @spacing-m;
+		border-bottom: 1px solid @color-border;
+		text-align: left;
+	}
+
+	th {
+		font-weight: 600;
+		color: @color-text-muted;
+	}
+}
+
+.right {
+	text-align: right !important;
+}

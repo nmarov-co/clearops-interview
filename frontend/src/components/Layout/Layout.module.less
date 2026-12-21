@@ -1,0 +1,43 @@
+@import (reference) '../../styles/all.less';
+
+.layout {
+	min-height: 100vh;
+}
+
+.header {
+	display: flex;
+	gap: @spacing-l;
+	align-items: center;
+	padding: @spacing-m @spacing-l;
+	color: @color-surface;
+	background: @color-primary-dark;
+}
+
+.title {
+	margin: 0;
+	font-size: @font-size-large;
+	font-weight: 600;
+}
+
+.content {
+	padding: @spacing-l;
+}
+
+.nav {
+	display: flex;
+	gap: @spacing-m;
+}
+
+.navLink {
+	padding-bottom: @spacing-xs;
+	color: @color-surface;
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+	opacity: 0.8;
+}
+
+.active {
+	font-weight: 600;
+	border-bottom-color: @color-surface;
+	opacity: 1;
+}

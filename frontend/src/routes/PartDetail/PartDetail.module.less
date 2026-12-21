@@ -1,0 +1,67 @@
+@import (reference) '../../styles/all.less';
+
+.part {
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+.back {
+	display: inline-block;
+	margin-bottom: @spacing-m;
+	color: @color-primary;
+}
+
+.heading {
+	margin: 0 0 @spacing-xs;
+	font-size: @font-size-large;
+}
+
+.subheading {
+	margin: @spacing-l 0 @spacing-xs;
+	font-size: @font-size;
+}
+
+.muted {
+	color: @color-text-muted;
+}
+
+.stock {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: @spacing-xs @spacing-l;
+	padding: @spacing-m;
+	margin: @spacing-m 0 0;
+	background: @color-surface;
+	border: 1px solid @color-border;
+	border-radius: @radius;
+
+	dt {
+		color: @color-text-muted;
+	}
+
+	dd {
+		margin: 0;
+	}
+}
+
+.negative {
+	font-weight: 600;
+	color: @color-negative;
+}
+
+.empty {
+	padding: @spacing-l;
+	color: @color-text-muted;
+	text-align: center;
+	background: @color-surface;
+	border: 1px dashed @color-border;
+	border-radius: @radius;
+}
+
+.error {
+	padding: @spacing-m;
+	color: @color-error;
+	background: @color-error-background;
+	border: 1px solid @color-error;
+	border-radius: @radius;
+}

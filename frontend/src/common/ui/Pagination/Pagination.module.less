@@ -1,0 +1,31 @@
+@import (reference) '../../../styles/all.less';
+
+.pagination {
+	display: flex;
+	gap: @spacing-m;
+	align-items: center;
+	justify-content: flex-end;
+	padding: @spacing-m 0;
+}
+
+.button {
+	padding: @spacing-xs @spacing-m;
+	color: @color-surface;
+	cursor: pointer;
+	background: @color-primary;
+	border: none;
+	border-radius: @radius;
+
+	&:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+
+	&:hover:not(:disabled) {
+		background: @color-primary-dark;
+	}
+}
+
+.info {
+	color: @color-text-muted;
+}
