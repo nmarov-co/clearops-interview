@@ -27,6 +27,44 @@ class SupersessionResolverTest {
     }
 
     @Test
+    fun `multiplies the quantity ratios along a chain`() {
+        val links = listOf(
+            link(1, 1, 2, today.minusDays(40), oldQuantity = 1, newQuantity = 2),
+            link(2, 2, 3, today.minusDays(10), oldQuantity = 1, newQuantity = 3),
+        )
+
+        assertThat(resolver.resolve(links, today).getValue(1)).isEqualTo(Successor(3, 6.0))
+    }
+
+    @Test
+    fun `treats parts in a loop as not superseded`() {
+        val links = listOf(
+            link(1, 1, 2, today.minusDays(40)),
+            link(2, 2, 1, today.minusDays(10)),
+        )
+
+        assertThat(resolver.resolve(links, today)).isEmpty()
+    }
+
+    @Test
+    fun `treats a chain that leads into a loop as not superseded`() {
+        val links = listOf(
+            link(1, 1, 2, today.minusDays(40)),
+            link(2, 2, 3, today.minusDays(20)),
+            link(3, 3, 2, today.minusDays(10)),
+        )
+
+        assertThat(resolver.resolve(links, today)).isEmpty()
+    }
+
+    @Test
+    fun `treats a self replacement as not superseded`() {
+        val links = listOf(link(1, 1, 1, today.minusDays(5)))
+
+        assertThat(resolver.resolve(links, today)).isEmpty()
+    }
+
+    @Test
     fun `ignores replacements that start in the future`() {
         val links = listOf(link(1, 1, 2, today.plusDays(1)))
 
