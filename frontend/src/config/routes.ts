@@ -6,6 +6,7 @@ import { createBrowserHistory } from 'history';
 export const ROUTES = {
 	PARTS: '/parts',
 	PART: '/parts/:id',
+	AT_RISK: '/parts/at-risk',
 	SUPERSESSIONS: '/supersessions'
 };
 

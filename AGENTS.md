@@ -6,8 +6,8 @@ Single source of truth for AI coding agents working in this repository. Module-s
 ## Project overview
 
 Parts Planner is a small dealer parts planning service. A planner browses parts, their stock (on-hand, on-order),
-their daily demand history and which parts have been replaced by newer ones (supersessions, shown as trees on the
-Supersessions page). Domain terms are defined in [docs/context.md](docs/context.md), the tables in [docs/database.md](docs/database.md). Architecture
+their daily demand history, the parts expected to run out within a chosen horizon (At risk page) and which parts have
+been replaced by newer ones (supersessions, shown as trees on the Supersessions page). Domain terms are defined in [docs/context.md](docs/context.md), the tables in [docs/database.md](docs/database.md). Architecture
 decisions are in [docs/adr/](docs/adr/). Open work items are in [docs/tasks/](docs/tasks/).
 
 ## Stack
@@ -38,7 +38,8 @@ browser ── frontend (nginx :3000, or webpack-dev-server :3000 in dev mode)
 - Backend package root: `dev.sandbox.partsplanner`
   - `common/` response envelopes (`DataResponse`, `PagedResponse`), error handling, auditing base entity
   - `config/` Spring configuration
-  - `part/` the parts feature: entities, repositories, service, controllers, DTOs
+  - `part/` the parts feature: entities, repositories, services, controllers, DTOs, and `GET /rest-api/parts/at-risk`,
+    which projects stock into the future and lists the parts expected to run out within the horizon (ADR 0013)
   - `supersession/` which part replaces which: `Supersession` entity, `SupersessionResolver`, `SupersessionService`,
     and `GET /rest-api/supersessions`, which lists the stored links as they are (no resolver involved)
 - Frontend source root: `frontend/src/` with `common/`, `components/`, `config/`, `hooks/`, `routes/`, `stores/`, `styles/`

@@ -5,5 +5,6 @@ export const services = {
 	PARTS: '/parts',
 	PART: (id: number): string => `/parts/${id}`,
 	CATEGORIES: '/categories',
-	SUPERSESSIONS: '/supersessions'
+	SUPERSESSIONS: '/supersessions',
+	AT_RISK_PARTS: '/parts/at-risk'
 };

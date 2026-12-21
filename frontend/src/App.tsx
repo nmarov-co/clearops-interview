@@ -6,6 +6,7 @@ import { Redirect, Route, Router, Switch } from 'react-router-dom';
 
 import Layout from './components/Layout';
 import { history, ROUTES } from './config/routes';
+import AtRisk from './routes/AtRisk';
 import PartDetail from './routes/PartDetail';
 import Parts from './routes/Parts';
 import Supersessions from './routes/Supersessions';
@@ -17,6 +18,7 @@ const App: React.FC = () => (
 		<Router history={history}>
 			<Layout>
 				<Switch>
+					<Route path={ROUTES.AT_RISK} component={AtRisk} />
 					<Route path={ROUTES.PART} component={PartDetail} />
 					<Route path={ROUTES.PARTS} component={Parts} />
 					<Route path={ROUTES.SUPERSESSIONS} component={Supersessions} />

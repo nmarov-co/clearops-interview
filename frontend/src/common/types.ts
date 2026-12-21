@@ -54,6 +54,28 @@ export interface PartDetail {
 	recentDemand: DemandPoint[];
 }
 
+/**
+ * One part projected to run out within the horizon. On hand and on order are the numbers the projection started from.
+ */
+export interface AtRiskPart {
+	partId: number;
+	sku: string;
+	name: string;
+	category: string;
+	/** Units held in the warehouse now, as merged into the successor part. */
+	onHand: number;
+	/** Units ordered from the supplier that have not arrived, as merged into the successor part. */
+	onOrder: number;
+	/** Earliest arrival date of the on-order units, or null when none have a date. */
+	onOrderEta: string | null;
+	/** Average units demanded per day over the window the projection uses. */
+	avgDailyDemand: number;
+	/** Days remaining before the part runs out, given the horizon; 0 means it already runs out or is about to. */
+	daysRemaining: number;
+	/** Number of days the projection covers, as requested by the planner. */
+	horizonDays: number;
+}
+
 /** Kind of a supersession link. Informational links never change stock, demand or orders. */
 export type SupersessionType = 'REPLACEMENT' | 'INFORMATIONAL';
 
