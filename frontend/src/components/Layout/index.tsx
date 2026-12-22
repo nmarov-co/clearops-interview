@@ -38,6 +38,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 						{t('Parts', 'layout.nav')}
 					</NavLink>
 					<NavLink
+						to={ROUTES.AT_RISK}
+						className={styles.navLink}
+						activeClassName={styles.active}
+						data-testid="nav-at-risk"
+					>
+						{t('At risk', 'layout.nav')}
+					</NavLink>
+					<NavLink
 						to={ROUTES.SUPERSESSIONS}
 						className={styles.navLink}
 						activeClassName={styles.active}

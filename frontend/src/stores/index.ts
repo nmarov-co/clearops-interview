@@ -2,6 +2,7 @@
  * Singleton store instances used by the application.
  */
 import { AppParamsStore } from './AppParamsStore';
+import { AtRiskStore } from './AtRiskStore';
 import { IStores } from './interfaces';
 import { PartDetailStore } from './PartDetailStore';
 import { PartsStore } from './PartsStore';
@@ -16,6 +17,7 @@ export const createStores = (): IStores => {
 	return {
 		appParams,
 		parts: new PartsStore(appParams),
+		atRisk: new AtRiskStore(),
 		supersessions: new SupersessionsStore(),
 		partDetail: new PartDetailStore()
 	};
@@ -23,4 +25,4 @@ export const createStores = (): IStores => {
 
 export const stores: IStores = createStores();
 
-export type { IAppParamsStore, IPartDetailStore, IPartsStore, ISupersessionsStore, IStores } from './interfaces';
+export type { IAppParamsStore, IAtRiskStore, IPartDetailStore, IPartsStore, ISupersessionsStore, IStores } from './interfaces';

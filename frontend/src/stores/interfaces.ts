@@ -2,7 +2,7 @@
  * Interfaces of the MobX stores. Components depend on these, not on the store classes.
  */
 import { SupersessionNode } from '../common/supersessionTree';
-import { Part, PartDetail, Supersession } from '../common/types';
+import { AtRiskPart, Part, PartDetail, Supersession } from '../common/types';
 
 /** Application-level parameters. */
 export interface IAppParamsStore {
@@ -53,10 +53,26 @@ export interface ISupersessionsStore {
 	loadSupersessions(): Promise<void>;
 }
 
+/** State and actions of the at-risk parts page. */
+export interface IAtRiskStore {
+	/** Parts projected to run out within the horizon, most urgent first. */
+	parts: AtRiskPart[];
+	/** Number of days the projection covers, as chosen by the planner. */
+	horizonDays: number;
+	totalElements: number;
+	loading: boolean;
+	error: string | null;
+	readonly isEmpty: boolean;
+	/** Sets the projection horizon and reloads the list. */
+	setHorizonDays(days: number): void;
+	loadAtRiskParts(): Promise<void>;
+}
+
 /** All stores provided through StoreContext. */
 export interface IStores {
 	appParams: IAppParamsStore;
 	parts: IPartsStore;
+	atRisk: IAtRiskStore;
 	supersessions: ISupersessionsStore;
 	partDetail: IPartDetailStore;
 }

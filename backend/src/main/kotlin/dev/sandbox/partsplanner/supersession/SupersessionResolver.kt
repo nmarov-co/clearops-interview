@@ -29,17 +29,30 @@ class SupersessionResolver {
                         ),
                     )
                 }
-        return current.keys.associateWith { follow(it, current) }
+        return current
+            .keys
+            .mapNotNull { partId -> follow(partId, current)?.let { partId to it } }
+            .toMap()
     }
 
-    private fun follow(partId: Long, current: Map<Long, Supersession>): Successor {
-        val link = current.getValue(partId)
-        val ratio = ratio(link)
-        if (link.newPartId !in current) {
-            return Successor(link.newPartId, ratio)
+    /**
+     * Follows the replacement chain that starts at [partId] and multiplies the ratios along the way.
+     *
+     * @return the final successor of the chain, or null when the chain contains a loop
+     */
+    private fun follow(partId: Long, current: Map<Long, Supersession>): Successor? {
+        val visited = mutableSetOf(partId)
+        var multiplier = 1.0
+        var next = partId
+        while (current.containsKey(next)) {
+            val link = current.getValue(next)
+            multiplier *= ratio(link)
+            next = link.newPartId
+            if (!visited.add(next)) {
+                return null
+            }
         }
-        val rest = follow(link.newPartId, current)
-        return Successor(rest.partId, ratio)
+        return Successor(next, multiplier)
     }
 
     private fun ratio(link: Supersession): Double = (link.newQuantity / link.oldQuantity).toDouble()

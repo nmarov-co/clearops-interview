@@ -15,6 +15,7 @@ Backend in Kotlin and Spring Boot, frontend in React, TypeScript and MobX, Postg
 |---|---|---|
 | Parts (`/parts`) | Searchable, filterable, paged list of parts with on hand and on order | `GET /rest-api/parts`, `GET /rest-api/categories` |
 | Part (`/parts/:id`) | One part: on hand, on order, on-order ETA, daily demand of the last 30 days | `GET /rest-api/parts/{id}` |
+| At risk (`/parts/at-risk`) | Parts projected to run out within the horizon (7-90 days, default 14), most urgent first, with the numbers behind the projection | `GET /rest-api/parts/at-risk` |
 | Supersessions (`/supersessions`) | Which parts replace which, as stored: start date, type and old:new ratio, grouped into trees | `GET /rest-api/supersessions` |
 
 On hand is the stock in the warehouse now (negative means a backorder); on order is stock ordered from the supplier that
