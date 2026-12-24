@@ -1,6 +1,8 @@
 {
   "name": "Parts Planner",
-  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
       "version": "24"
